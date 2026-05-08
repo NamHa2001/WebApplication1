@@ -1,0 +1,46 @@
+﻿@model IEnumerable<WebApplication1.Models.Domain.Student>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="container mt-4">
+    <h1 class="display-6">Danh sách sinh viên</h1>
+    <hr />
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Thêm sinh viên mới</a>
+    </p>
+
+    <table class="table table-bordered table-hover shadow-sm">
+        <thead class="table-light">
+            <tr>
+                <th>Họ và Tên</th>
+                <th>Ngày sinh</th>
+                <th>Giới tính</th>
+                <th>MSSV</th>
+                <th>Mô tả</th>
+                <th class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Birth.ToString("dd/MM/yyyy")</td>
+                    <td>@(item.Gender ? "Nam" : "Nữ")</td>
+                    <td>@item.Mssv</td>
+                    <td>@item.Description</td>
+                    <td class="text-center">
+                        <div class="btn-group btn-group-sm">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning">Sửa</a>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info">Chi tiết</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger">Xóa</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

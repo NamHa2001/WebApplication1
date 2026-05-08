@@ -1,0 +1,28 @@
+﻿@model WebApplication1.Models.Domain.Student
+
+@{
+    ViewData["Title"] = "Xóa sinh viên";
+}
+
+<div class="container mt-4">
+    <div class="alert alert-danger">
+        <h4>Bạn có chắc chắn muốn xóa sinh viên này không?</h4>
+        <p>Hành động này không thể hoàn tác.</p>
+    </div>
+
+    <div>
+        <dl class="row">
+            <dt class="col-sm-2">Họ và tên:</dt>
+            <dd class="col-sm-10">@Model.Name</dd>
+
+            <dt class="col-sm-2">MSSV:</dt>
+            <dd class="col-sm-10">@Model.Mssv</dd>
+        </dl>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+            <a asp-action="Index" class="btn btn-secondary">Hủy bỏ</a>
+        </form>
+    </div>
+</div>

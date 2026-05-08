@@ -1,0 +1,47 @@
+﻿@model WebApplication1.Models.Domain.Student
+
+@{
+    ViewData["Title"] = "Thêm mới sinh viên";
+}
+
+<div class="container mt-4">
+    <h4>Thêm mới sinh viên</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create">
+                <div class="form-group mb-3">
+                    <label class="control-label">Họ và tên</label>
+                    <input asp-for="Name" class="form-control" />
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">Ngày sinh</label>
+                    <input asp-for="Birth" type="date" class="form-control" />
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">Giới tính</label>
+                    <select asp-for="Gender" class="form-control">
+                        <option value="true">Nam</option>
+                        <option value="false">Nữ</option>
+                    </select>
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">MSSV</label>
+                    <input asp-for="Mssv" class="form-control" />
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">Link ảnh (ImgUrl)</label>
+                    <input asp-for="ImgUrl" class="form-control" />
+                </div>
+                <div class="form-group mb-3">
+                    <label class="control-label">Mô tả</label>
+                    <textarea asp-for="Description" class="form-control"></textarea>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Lưu lại</button>
+                    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,99 @@
+1. Vào ssms đạo DTB như đề bài
+2. Tạo dự án MVC 
+3. Down các nuget như đề cho
+4. Tạo các mục Models/Domain + mục Data
+5. chạy console "Scaffold-DbContext "Server=.; Database=SchoolDB; User ID=sa; Password=Namha2001@; TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir "Models/Domain" -ContextDir "Data" -Context "SchoolDbContext" -NoOnConfiguring -Force"
+6. setting lại json: 
+
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=.; Database=SchoolDB; Trusted_Connection=True; TrustServerCertificate=True;"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }:
+  },
+  "AllowedHosts": "*"
+}
+
+7. Làm việc với program 
+-Thêm các thư viện : +using Microsoft.EntityFrameworkCore;
+		     +using WebApplication1.Data;
+
+-Thêm vào main ://Đăng ký SchoolDbContext vào DI Container
+builder.Services.AddDbContext<SchoolDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+8. Tạo Controller xử lý dữ liệu
+-Tạo controller StudentController
+ using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using WebApplication1.Data;
+
+namespace WebApplication1.Controllers
+{
+    public class StudentController : Controller
+    {
+        private readonly SchoolDbContext _context;
+
+        // Inject SchoolDbContext vào Controller
+        public StudentController(SchoolDbContext context)
+        {
+            _context = context;
+        }
+
+        // Action để hiển thị danh sách sinh viên
+        public async Task<IActionResult> Index()
+        {
+            // Lấy toàn bộ danh sách sinh viên từ DB
+            var students = await _context.Students.ToListAsync();
+            return View(students);
+        }
+    }
+}
+
+
+9.Tạo Razor View để hiển thị danh sách
+
+add Razor View (không phải Empty) vào Index  - phải build trước 
+-setting: 
+  View name: Index
+
+Template: List
+
+Model class: Student (WebApplication1.Models.Domain)
+
+Data context class: SchoolDbContext (WebApplication1.Data) 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
